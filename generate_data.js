@@ -6,94 +6,90 @@ const years = [2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031,
 
 // Geographies with their region grouping
 const regions = {
-  "North America": ["U.S.", "Canada"],
-  "Europe": ["U.K.", "Germany", "Italy", "France", "Spain", "Russia", "Rest of Europe"],
-  "Asia Pacific": ["China", "India", "Japan", "South Korea", "ASEAN", "Australia", "Rest of Asia Pacific"],
-  "Latin America": ["Brazil", "Argentina", "Mexico", "Rest of Latin America"],
-  "Middle East & Africa": ["GCC", "South Africa", "Rest of Middle East & Africa"]
+  "United Kingdom": ["UK"]
 };
 
 // New segment definitions with market share splits (proportions within each segment type)
 const segmentTypes = {
-  "By Type": {
-    "Sub-Normothermic Perfusion (20–34°C)": 0.55,
-    "Warm or Normothermic Perfusion (35–37°C)": 0.45
+  "By Offering": {
+    "Drone Units (UAV platforms)": 0.20,
+    "LED Lighting Modules": 0.125,
+    "Ground Control Systems": 0.10,
+    "Batteries & Charging Infrastructure": 0.075,
+    "Software": 0.20,
+    "Show Design & Creative Services": 0.105,
+    "Show Execution / Operations": 0.09,
+    "Maintenance & Support": 0.06,
+    "Regulatory & Compliance Services": 0.045
   },
-  "By Organ Type": {
-    "Liver": 0.35,
-    "Heart": 0.22,
-    "Lung": 0.18,
-    "Kidney": 0.15,
-    "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": 0.10
+  "By Show Type": {
+    "Drone Formations (static/geometric patterns)": 0.45,
+    "Animated Shows (moving characters & scenes)": 0.35,
+    "Light Paintings (long-exposure / photographic art)": 0.20
   },
-  "Application / Use Case": {
-    "Organ Preservation": 0.30,
-    "Viability Assessment": 0.25,
-    "Physiologic Transport": 0.20,
-    "Reconditioning Marginal Organs": 0.15,
-    "Others (Research Use / Protocol development)": 0.10
+  "By Fleet Size": {
+    "Small Scale (less than 100 drones)": 0.25,
+    "Medium Scale (100-500 drones)": 0.35,
+    "Large Scale (500-1,000 drones)": 0.25,
+    "Mega Scale (more than 1,000 drones)": 0.15
   },
-  "By End User": {
-    "Hospitals & Clinics": 0.40,
-    "Specialty Clinic/Centers": 0.25,
-    "Transplant Centers": 0.25,
-    "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": 0.10
+  "By Application": {
+    "Public Events & Festivals": 0.25,
+    "Corporate & Advertising Events": 0.20,
+    "Government & National Events": 0.15,
+    "Sports Events & Ceremonies": 0.18,
+    "Tourism & Theme Park Installations": 0.12,
+    "Others (Education, Art Installations, Exhibitions, etc.)": 0.10
   }
 };
 
 // Regional base values (USD Million) for 2021 - total market per region
-// Global Normothermic Machine Perfusion market ~$300M in 2021, growing ~12% CAGR
+// Global Drone Show Services market UK region
 const regionBaseValues = {
-  "North America": 120,
-  "Europe": 90,
-  "Asia Pacific": 50,
-  "Latin America": 20,
-  "Middle East & Africa": 15
+  "United Kingdom": 150
 };
 
 // Country share within region (must sum to ~1.0)
 const countryShares = {
-  "North America": { "U.S.": 0.82, "Canada": 0.18 },
-  "Europe": { "U.K.": 0.18, "Germany": 0.22, "Italy": 0.12, "France": 0.16, "Spain": 0.10, "Russia": 0.08, "Rest of Europe": 0.14 },
-  "Asia Pacific": { "China": 0.28, "India": 0.12, "Japan": 0.25, "South Korea": 0.12, "ASEAN": 0.10, "Australia": 0.07, "Rest of Asia Pacific": 0.06 },
-  "Latin America": { "Brazil": 0.45, "Argentina": 0.15, "Mexico": 0.25, "Rest of Latin America": 0.15 },
-  "Middle East & Africa": { "GCC": 0.45, "South Africa": 0.25, "Rest of Middle East & Africa": 0.30 }
+  "United Kingdom": { "UK": 1.0 }
 };
 
 // Growth rates (CAGR) per region - slightly different for variety
 const regionGrowthRates = {
-  "North America": 0.115,
-  "Europe": 0.108,
-  "Asia Pacific": 0.145,
-  "Latin America": 0.125,
-  "Middle East & Africa": 0.118
+  "United Kingdom": 0.125
 };
 
 // Segment-specific growth multipliers (relative to regional base CAGR)
 const segmentGrowthMultipliers = {
-  "By Type": {
-    "Sub-Normothermic Perfusion (20–34°C)": 0.95,
-    "Warm or Normothermic Perfusion (35–37°C)": 1.07
+  "By Offering": {
+    "Drone Units (UAV platforms)": 1.15,
+    "LED Lighting Modules": 1.25,
+    "Ground Control Systems": 1.10,
+    "Batteries & Charging Infrastructure": 1.20,
+    "Software": 1.20,
+    "Show Design & Creative Services": 1.18,
+    "Show Execution / Operations": 1.12,
+    "Maintenance & Support": 1.08,
+    "Regulatory & Compliance Services": 1.05
   },
-  "By Organ Type": {
-    "Liver": 1.08,
-    "Heart": 1.05,
-    "Lung": 1.12,
-    "Kidney": 0.95,
-    "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": 1.20
+  "By Show Type": {
+    "Drone Formations (static/geometric patterns)": 1.10,
+    "Animated Shows (moving characters & scenes)": 1.25,
+    "Light Paintings (long-exposure / photographic art)": 1.15
   },
-  "Application / Use Case": {
-    "Organ Preservation": 0.92,
-    "Viability Assessment": 1.15,
-    "Physiologic Transport": 1.05,
-    "Reconditioning Marginal Organs": 1.18,
-    "Others (Research Use / Protocol development)": 1.10
+  "By Fleet Size": {
+    "Small Scale (less than 100 drones)": 0.95,
+    "Medium Scale (100-500 drones)": 1.15,
+    "Large Scale (500-1,000 drones)": 1.20,
+    "Mega Scale (more than 1,000 drones)": 1.35
   },
-  "By End User": {
-    "Hospitals & Clinics": 0.98,
-    "Specialty Clinic/Centers": 1.10,
-    "Transplant Centers": 1.08,
-    "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": 1.05
+  "By Application": {
+    "Public Events & Festivals": 1.10,
+    "Corporate & Advertising Events": 1.15,
+    "Government & National Events": 1.05,
+    "Sports Events & Ceremonies": 1.20,
+    "Tourism & Theme Park Installations": 1.25,
+    "Others (Education, Art Installations, Exhibitions, etc.)": 1.30
   }
 };
 
@@ -139,29 +135,7 @@ function generateData(isVolume) {
     const regionBase = regionBaseValues[regionName] * multiplier;
     const regionGrowth = regionGrowthRates[regionName];
 
-    // Region-level data
-    data[regionName] = {};
-    for (const [segType, segments] of Object.entries(segmentTypes)) {
-      data[regionName][segType] = {};
-      for (const [segName, share] of Object.entries(segments)) {
-        const segGrowth = regionGrowth * segmentGrowthMultipliers[segType][segName];
-        const segBase = regionBase * share;
-        data[regionName][segType][segName] = generateTimeSeries(segBase, segGrowth, roundFn);
-      }
-    }
-
-    // Add "By Country" for each region
-    data[regionName]["By Country"] = {};
-    for (const country of countries) {
-      const cShare = countryShares[regionName][country];
-      // Use a slight variation of region growth per country
-      const countryGrowthVariation = 1 + (seededRandom() - 0.5) * 0.06;
-      const countryBase = regionBase * cShare;
-      const countryGrowth = regionGrowth * countryGrowthVariation;
-      data[regionName]["By Country"][country] = generateTimeSeries(countryBase, countryGrowth, roundFn);
-    }
-
-    // Country-level data
+    // Country-level data only (skip region-level aggregation for single-country markets)
     for (const country of countries) {
       const cShare = countryShares[regionName][country];
       const countryBase = regionBase * cShare;
@@ -199,5 +173,5 @@ fs.writeFileSync(path.join(outDir, 'volume.json'), JSON.stringify(volumeData, nu
 console.log('Generated value.json and volume.json successfully');
 console.log('Value geographies:', Object.keys(valueData).length);
 console.log('Volume geographies:', Object.keys(volumeData).length);
-console.log('Segment types:', Object.keys(valueData['North America']));
-console.log('Sample - North America, By Type:', JSON.stringify(valueData['North America']['By Type'], null, 2));
+console.log('Segment types:', Object.keys(valueData['UK']));
+console.log('Sample - UK, By Offering:', JSON.stringify(valueData['UK']['By Offering'], null, 2).substring(0, 300));

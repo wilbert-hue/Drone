@@ -274,6 +274,13 @@ export function GlobalKPICards() {
             </div>
           </div>
         </div>
+        
+        {/* Demo Data Notice */}
+        <div className="mt-3 pt-3 border-t border-gray-300">
+          <p className="text-xs text-orange-600 font-medium text-center">
+            NOTE: All the data in the dashboard is demo data. No real world data is related to this.
+          </p>
+        </div>
       </div>
     </div>
   )

@@ -1,63 +1,34 @@
 {
-  "Global": {
-    "By Type": {
-      "Sub-Normothermic Perfusion (20–34°C)": {},
-      "Warm or Normothermic Perfusion (35–37°C)": {}
+  "UK": {
+    "By Offering": {
+      "Drone Units (UAV platforms)": {},
+      "LED Lighting Modules": {},
+      "Ground Control Systems": {},
+      "Batteries & Charging Infrastructure": {},
+      "Software": {},
+      "Show Design & Creative Services": {},
+      "Show Execution / Operations": {},
+      "Maintenance & Support": {},
+      "Regulatory & Compliance Services": {}
     },
-    "By Organ Type": {
-      "Liver": {},
-      "Heart": {},
-      "Lung": {},
-      "Kidney": {},
-      "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": {}
+    "By Show Type": {
+      "Drone Formations (static/geometric patterns)": {},
+      "Animated Shows (moving characters & scenes)": {},
+      "Light Paintings (long-exposure / photographic art)": {}
     },
-    "Application / Use Case": {
-      "Organ Preservation": {},
-      "Viability Assessment": {},
-      "Physiologic Transport": {},
-      "Reconditioning Marginal Organs": {},
-      "Others (Research Use / Protocol development)": {}
+    "By Fleet Size": {
+      "Small Scale (less than 100 drones)": {},
+      "Medium Scale (100-500 drones)": {},
+      "Large Scale (500-1,000 drones)": {},
+      "Mega Scale (more than 1,000 drones)": {}
     },
-    "By End User": {
-      "Hospitals & Clinics": {},
-      "Specialty Clinic/Centers": {},
-      "Transplant Centers": {},
-      "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": {}
-    },
-    "By Region": {
-      "North America": {
-        "U.S.": {},
-        "Canada": {}
-      },
-      "Europe": {
-        "U.K.": {},
-        "Germany": {},
-        "Italy": {},
-        "France": {},
-        "Spain": {},
-        "Russia": {},
-        "Rest of Europe": {}
-      },
-      "Asia Pacific": {
-        "China": {},
-        "India": {},
-        "Japan": {},
-        "South Korea": {},
-        "ASEAN": {},
-        "Australia": {},
-        "Rest of Asia Pacific": {}
-      },
-      "Latin America": {
-        "Brazil": {},
-        "Argentina": {},
-        "Mexico": {},
-        "Rest of Latin America": {}
-      },
-      "Middle East & Africa": {
-        "GCC": {},
-        "South Africa": {},
-        "Rest of Middle East & Africa": {}
-      }
+    "By Application": {
+      "Public Events & Festivals": {},
+      "Corporate & Advertising Events": {},
+      "Government & National Events": {},
+      "Sports Events & Ceremonies": {},
+      "Tourism & Theme Park Installations": {},
+      "Others (Education, Art Installations, Exhibitions, etc.)": {}
     }
   }
 }
