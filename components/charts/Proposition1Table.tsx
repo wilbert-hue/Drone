@@ -2,63 +2,84 @@
 
 import React from 'react'
 
-export function Proposition1Table({ height }: { height?: number }) {
-  // Proposition 1 - Basic - Customers 1-11
-  const data = [
-    { "S.No.": "", "Customer Information": "Customer Name / Company Name", "Contact Details": "Business Overview" },
-    { "S.No.": "1", "Customer Information": "Customer 1", "Contact Details": "basic-contact@example.com" },
-    { "S.No.": "2", "Customer Information": "Customer 2", "Contact Details": "basic-contact@example.com" },
-    { "S.No.": "3", "Customer Information": "Customer 3", "Contact Details": "basic-contact@example.com" },
-    { "S.No.": "4", "Customer Information": "Customer 4", "Contact Details": "basic-contact@example.com" },
-    { "S.No.": "5", "Customer Information": "Customer 5", "Contact Details": "basic-contact@example.com" },
-    { "S.No.": "6", "Customer Information": "Customer 6", "Contact Details": "basic-contact@example.com" },
-    { "S.No.": "7", "Customer Information": "Customer 7", "Contact Details": "basic-contact@example.com" },
-    { "S.No.": "8", "Customer Information": "Customer 8", "Contact Details": "basic-contact@example.com" },
-    { "S.No.": "9", "Customer Information": "Customer 9", "Contact Details": "basic-contact@example.com" },
-    { "S.No.": "10", "Customer Information": "Customer 10", "Contact Details": "basic-contact@example.com" },
-    { "S.No.": "11", "Customer Information": "Customer 11", "Contact Details": "basic-contact@example.com" }
-  ]
+const customers = [
+  { sno: 1, name: 'Customer 1', businessOverview: 'xx', customerType: 'xx', eventApplication: 'xx', totalRevenue: 'xx', customerSize: 'xx', keyContact: 'xx', designation: 'xx', email: 'xx', phone: 'xx', linkedin: 'xx', website: 'xx' },
+  { sno: 2, name: 'Customer 2', businessOverview: 'xx', customerType: 'xx', eventApplication: 'xx', totalRevenue: 'xx', customerSize: 'xx', keyContact: 'xx', designation: 'xx', email: 'xx', phone: 'xx', linkedin: 'xx', website: 'xx' },
+  { sno: 3, name: 'Customer 3', businessOverview: 'xx', customerType: 'xx', eventApplication: 'xx', totalRevenue: 'xx', customerSize: 'xx', keyContact: 'xx', designation: 'xx', email: 'xx', phone: 'xx', linkedin: 'xx', website: 'xx' },
+  { sno: 4, name: 'Customer 4', businessOverview: 'xx', customerType: 'xx', eventApplication: 'xx', totalRevenue: 'xx', customerSize: 'xx', keyContact: 'xx', designation: 'xx', email: 'xx', phone: 'xx', linkedin: 'xx', website: 'xx' },
+  { sno: 5, name: 'Customer 5', businessOverview: 'xx', customerType: 'xx', eventApplication: 'xx', totalRevenue: 'xx', customerSize: 'xx', keyContact: 'xx', designation: 'xx', email: 'xx', phone: 'xx', linkedin: 'xx', website: 'xx' },
+  { sno: 6, name: 'Customer 6', businessOverview: 'xx', customerType: 'xx', eventApplication: 'xx', totalRevenue: 'xx', customerSize: 'xx', keyContact: 'xx', designation: 'xx', email: 'xx', phone: 'xx', linkedin: 'xx', website: 'xx' },
+  { sno: 7, name: 'Customer 7', businessOverview: 'xx', customerType: 'xx', eventApplication: 'xx', totalRevenue: 'xx', customerSize: 'xx', keyContact: 'xx', designation: 'xx', email: 'xx', phone: 'xx', linkedin: 'xx', website: 'xx' },
+  { sno: 8, name: 'Customer 8', businessOverview: 'xx', customerType: 'xx', eventApplication: 'xx', totalRevenue: 'xx', customerSize: 'xx', keyContact: 'xx', designation: 'xx', email: 'xx', phone: 'xx', linkedin: 'xx', website: 'xx' },
+  { sno: 9, name: 'Customer 9', businessOverview: 'xx', customerType: 'xx', eventApplication: 'xx', totalRevenue: 'xx', customerSize: 'xx', keyContact: 'xx', designation: 'xx', email: 'xx', phone: 'xx', linkedin: 'xx', website: 'xx' },
+  { sno: 10, name: 'Customer 10', businessOverview: 'xx', customerType: 'xx', eventApplication: 'xx', totalRevenue: 'xx', customerSize: 'xx', keyContact: 'xx', designation: 'xx', email: 'xx', phone: 'xx', linkedin: 'xx', website: 'xx' },
+  { sno: 11, name: 'Customer 11', businessOverview: 'xx', customerType: 'xx', eventApplication: 'xx', totalRevenue: 'xx', customerSize: 'xx', keyContact: 'xx', designation: 'xx', email: 'xx', phone: 'xx', linkedin: 'xx', website: 'xx' },
+  { sno: 12, name: 'Customer 12', businessOverview: 'xx', customerType: 'xx', eventApplication: 'xx', totalRevenue: 'xx', customerSize: 'xx', keyContact: 'xx', designation: 'xx', email: 'xx', phone: 'xx', linkedin: 'xx', website: 'xx' },
+  { sno: 13, name: 'Customer 13', businessOverview: 'xx', customerType: 'xx', eventApplication: 'xx', totalRevenue: 'xx', customerSize: 'xx', keyContact: 'xx', designation: 'xx', email: 'xx', phone: 'xx', linkedin: 'xx', website: 'xx' },
+  { sno: 14, name: 'Customer 14', businessOverview: 'xx', customerType: 'xx', eventApplication: 'xx', totalRevenue: 'xx', customerSize: 'xx', keyContact: 'xx', designation: 'xx', email: 'xx', phone: 'xx', linkedin: 'xx', website: 'xx' },
+  { sno: 15, name: 'Customer N', businessOverview: 'xx', customerType: 'xx', eventApplication: 'xx', totalRevenue: 'xx', customerSize: 'xx', keyContact: 'xx', designation: 'xx', email: 'xx', phone: 'xx', linkedin: 'xx', website: 'xx' },
+]
 
+const thGroup = 'px-3 py-2 text-center text-xs font-bold text-white uppercase tracking-wider border border-gray-300'
+const thSub = 'px-3 py-2 text-center text-xs font-medium text-gray-700 uppercase tracking-wider border border-gray-300 bg-gray-100 min-w-[120px]'
+const td = 'px-3 py-2 text-xs text-gray-800 border border-gray-200 whitespace-nowrap'
+const tdCenter = 'px-3 py-2 text-xs text-gray-800 border border-gray-200 whitespace-nowrap text-center'
+
+export function Proposition1Table({ height }: { height?: number }) {
   return (
     <div className="w-full">
-      <h3 className="text-lg font-semibold text-black mb-4">Proposition 1 - Basic</h3>
+      <h3 className="text-base font-semibold text-gray-800 mb-3">Proposition 1 - Basic</h3>
       <div className="bg-white rounded-lg shadow overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50 sticky top-0">
+          <table className="min-w-full border-collapse text-sm">
+            <thead>
+              {/* Group header row */}
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  S.No.
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Customer Information
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Contact Details
-                </th>
+                <th rowSpan={2} className={`${thGroup} bg-gray-700 min-w-[50px]`}>S.No.</th>
+                <th colSpan={6} className={`${thGroup} bg-blue-700`}>Customer Information</th>
+                <th colSpan={6} className={`${thGroup} bg-green-700`}>Contact Details</th>
+              </tr>
+              {/* Sub-header row */}
+              <tr>
+                {/* Customer Information sub-cols */}
+                <th className={`${thSub} min-w-[140px]`}>Customer Name / Company Name</th>
+                <th className={`${thSub} min-w-[160px]`}>Business Overview</th>
+                <th className={`${thSub} min-w-[200px]`}>Customer Type (Event Organizers / Festivals / Concert Promoters / Sports Clubs / Brands / Corporate Enterprises / Tourism Boards / Municipal Councils / Entertainment Venues / Wedding &amp; Private Event Planners / Theme Parks / Agencies)</th>
+                <th className={`${thSub} min-w-[200px]`}>Event Application Focus (Brand Activation / Public Celebration / Festival / Concert / Sports Entertainment / Corporate Event / Tourism Promotion / Seasonal Event / Wedding / Private Event)</th>
+                <th className={`${thSub} min-w-[120px]`}>Total Annual Revenue (US$ Million)</th>
+                <th className={`${thSub} min-w-[120px]`}>Customer Size / Scale</th>
+                {/* Contact Details sub-cols */}
+                <th className={`${thSub} min-w-[140px]`}>Key Contact Person</th>
+                <th className={`${thSub} min-w-[140px]`}>Designation / Role</th>
+                <th className={`${thSub} min-w-[160px]`}>Email Address</th>
+                <th className={`${thSub} min-w-[140px]`}>Phone / WhatsApp Number</th>
+                <th className={`${thSub} min-w-[140px]`}>LinkedIn Profile</th>
+                <th className={`${thSub} min-w-[140px]`}>Website URL</th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {data.map((row, index) => (
-                <tr key={index} className="hover:bg-gray-50">
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-black">
-                    {row["S.No."]}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-black">
-                    {row["Customer Information"]}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-black">
-                    {row["Contact Details"]}
-                  </td>
+            <tbody className="bg-white divide-y divide-gray-100">
+              {customers.map((row, i) => (
+                <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                  <td className={tdCenter}>{row.sno}</td>
+                  <td className={td}>{row.name}</td>
+                  <td className={td}>{row.businessOverview}</td>
+                  <td className={td}>{row.customerType}</td>
+                  <td className={td}>{row.eventApplication}</td>
+                  <td className={tdCenter}>{row.totalRevenue}</td>
+                  <td className={td}>{row.customerSize}</td>
+                  <td className={td}>{row.keyContact}</td>
+                  <td className={td}>{row.designation}</td>
+                  <td className={td}>{row.email}</td>
+                  <td className={td}>{row.phone}</td>
+                  <td className={td}>{row.linkedin}</td>
+                  <td className={td}>{row.website}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <div className="px-6 py-3 bg-gray-50 border-t border-gray-200">
-          <p className="text-sm text-gray-700">
-            Total Customers: <span className="font-semibold">{data.length}</span>
-          </p>
+        <div className="px-4 py-2 bg-gray-50 border-t border-gray-200">
+          <p className="text-xs text-gray-600">Total Customers: <span className="font-semibold">{customers.length}</span></p>
         </div>
       </div>
     </div>

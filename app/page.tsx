@@ -567,14 +567,7 @@ export default function DashboardPage() {
                       </div>
                     )}
                     
-                    {isChartVisible('customer-intelligence') && (
-                      <div className="space-y-8">
-                        <div className="border-b pb-8">
-                          <PropositionTablesAccordion />
-                        </div>
-                      </div>
-                    )}
-
+                    
                     {isChartVisible('customer-intelligence-database') && (
                       <div className="border-b pb-8">
                         <h3 className="text-lg font-semibold text-black mb-4">Customer Intelligence Database</h3>
